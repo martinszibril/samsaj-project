@@ -284,5 +284,63 @@ window.addEventListener('scroll', function(){
 });
 </script>
 
+<script>
+function speakText(text){
+  let speech = new SpeechSynthesisUtterance(text);
+  let voices = speechSynthesis.getVoices();
+
+  // Pick female voice if available
+  let femaleVoice = voices.find(v => v.name.toLowerCase().includes("female")) 
+                   || voices.find(v => v.name.toLowerCase().includes("google")) 
+                   || voices[0];
+
+  if (femaleVoice) speech.voice = femaleVoice;
+  speech.lang = "en-US";
+  speech.rate = 1;
+  speech.pitch = 1;
+
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(speech);
+}
+
+function playIntro(){
+  let introText = `Welcome to Sam Saj Project Consult. 
+  About Us. Sam Saj Project Consult, with registration number 8 2 7 4 3 3 3, is a multidisciplinary consulting firm specializing in Building Maintenance, Town Planning, Mechanical and Electrical Drawings, Architectural Designs, Physical Development Projects, Land Surveying, Building Construction, and Infrastructure Planning. We provide innovative and sustainable solutions for our clients. 
+  Contact Us. WhatsApp: + 2 3 4 8 0 6 9 0 6 6 4 7 7. Email: samsajpc@gmail.com. 
+  Thank you for choosing Sam Saj Project Consult.`;
+
+  // Make sure voices are loaded before speaking
+  if (speechSynthesis.getVoices().length === 0) {
+    window.speechSynthesis.onvoiceschanged = () => speakText(introText);
+  } else {
+    speakText(introText);
+  }
+
+  // Hide popup
+  document.getElementById("speechPrompt").style.display = "none";
+}
+
+// Show popup when page loads
+window.onload = () => {
+  document.getElementById("speechPrompt").style.display = "flex";
+};
+</script>
+
+<!-- Popup Overlay -->
+<div id="speechPrompt" style="
+  display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.85); color:#fff; z-index:3000;
+  justify-content:center; align-items:center; flex-direction:column;
+  text-align:center; padding:20px; font-size:1.2em; font-weight:bold;">
+  <p>Welcome</p>
+  <button onclick="playIntro()" style="
+    margin-top:20px; padding:12px 25px; font-size:1em;
+    border:none; border-radius:8px; cursor:pointer;
+    background:#007bff; color:#fff; animation:pulse 1.5s infinite;">
+    OK
+  </button>
+</div>
+  
 </body>
 </html>
+
